@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Beautiful Pirates</title>
+<meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Pirata+One&family=Alegreya:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--mar:#0f4c5c;--texto:#fff6e0;--papel:#f1dcac;--tinta:#3a2414;--rojo:#a8322a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--mar:#08252f;--papel:#e4cc98}}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--mar);color:var(--texto);font:18px/1.6 Alegreya,Georgia,serif}
+header{text-align:center;padding:56px 16px 24px}
+h1{font:400 clamp(3rem,12vw,6.5rem)/1 "Pirata One",Georgia,serif;margin:0 0 8px}
+main{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:36px 28px;max-width:1040px;margin:0 auto;padding:24px 20px 64px}
+.cartel{background:var(--papel);color:var(--tinta);border:0;padding:14px;cursor:pointer;font:inherit;text-align:center;box-shadow:inset 0 0 36px #8a5a2288,0 8px 0 #0004;transform:rotate(-1.5deg);transition:transform .2s}
+.cartel:nth-child(even){transform:rotate(1.5deg)}
+.cartel:hover,.cartel:focus-visible{transform:none;outline:3px solid var(--texto)}
+.cartel b{display:block;font:400 2.3rem/1.1 "Pirata One",Georgia,serif}
+.foto{display:grid;place-items:center;aspect-ratio:1;margin:6px 0;border:3px solid var(--tinta);font:4rem "Pirata One",serif;background:#0002;overflow:hidden}
+.foto img{width:100%;height:100%;object-fit:cover}
+dialog{background:var(--papel);color:var(--tinta);border:0;width:min(560px,92vw);max-height:85vh;padding:32px 28px;box-shadow:inset 0 0 50px #8a5a2277}
+dialog::backdrop{background:#000b}
+h2{font:400 2.4rem/1.1 "Pirata One",Georgia,serif;margin:0 0 12px}
+dialog p{white-space:pre-line}
+dialog button{font:700 1rem Alegreya,serif;background:var(--rojo);color:#fff;border:0;padding:10px 20px;cursor:pointer}
+@media(prefers-reduced-motion:reduce){.cartel{transition:none}}
+body{background-image:radial-gradient(#fff5 1px,transparent 2px),radial-gradient(#ffd97a55 2px,transparent 3px);background-size:90px 90px,160px 160px;background-position:0 0,45px 70px;overflow-x:hidden}
+.banderines{display:flex;justify-content:center;overflow:hidden}
+.banderines i{flex:0 0 44px;height:46px;background:var(--rojo);clip-path:polygon(0 0,100% 0,50% 100%)}
+.banderines i:nth-child(3n+2){background:#e8b33f}
+.banderines i:nth-child(3n){background:#f1dcac}
+.adorno{font-size:2.2rem;letter-spacing:.6em;color:#e8b33f}
+.cartel{position:relative}
+.cartel::before{content:"";position:absolute;top:-8px;left:calc(50% - 9px);width:18px;height:18px;border-radius:50%;background:var(--rojo);box-shadow:0 3px 4px #0007}
+.general{display:block;position:relative;width:min(440px,90vw);margin:0 auto 56px;padding:80px 20px 28px;background:var(--papel);color:var(--tinta);border:0;cursor:pointer;font:400 2rem/1.2 "Pirata One",serif;box-shadow:0 10px 0 #0004}
+.general::before{content:"";position:absolute;inset:0 0 auto;height:64px;background:#d9bd83;clip-path:polygon(0 0,100% 0,50% 100%)}
+.general::after{content:"⚓\FE0E";position:absolute;top:36px;left:calc(50% - 24px);width:48px;height:48px;border-radius:50%;background:var(--rojo);color:#fff;font:1.5rem/48px serif}
+.general:hover,.general:focus-visible{outline:3px solid var(--texto)}
+.olas{height:70px;background:radial-gradient(circle at 30px 50px,#2a8a9e 38px,transparent 39px) 0 0/60px 70px repeat-x}
+@media(prefers-reduced-motion:no-preference){
+body{animation:cielo 14s linear infinite}
+h1{animation:flota 4s ease-in-out infinite;text-shadow:0 5px 0 #0006,0 0 28px #e8b33f88}
+.adorno{animation:brillo 2.5s ease-in-out infinite}
+.banderines i{transform-origin:top;animation:ondea 2.4s ease-in-out infinite alternate}
+.banderines i:nth-child(even){animation-delay:-1.2s}
+.cartel{animation:flota 4s ease-in-out infinite;transition:transform .3s,box-shadow .3s}
+.cartel:nth-child(3n+2){animation-delay:-1.3s}
+.cartel:nth-child(3n){animation-delay:-2.6s}
+.cartel:hover,.cartel:focus-visible{transform:scale(1.08);box-shadow:inset 0 0 36px #8a5a2288,0 16px 30px #0008}
+.general{animation:flota 3s ease-in-out infinite}
+.olas{animation:mar 3s linear infinite}
+dialog[open]{animation:abrir .6s cubic-bezier(.2,1.3,.4,1)}
+.barco{animation:navega 18s linear infinite}
+}
+.barco{font-size:3rem;width:max-content;color:var(--papel);margin-bottom:-18px}
+@keyframes flota{50%{translate:0 -10px}}
+@keyframes brillo{50%{opacity:.5;scale:1.15}}
+@keyframes ondea{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+@keyframes cielo{to{background-position:0 90px,45px 230px}}
+@keyframes mar{to{background-position:60px 0}}
+@keyframes abrir{from{opacity:0;transform:scale(.3) rotate(-8deg)}}
+@keyframes navega{from{transform:translateX(-60px)}to{transform:translateX(100vw)}}
+
+.firma{font:italic 1.5rem Alegreya,serif;color:#ffd97a;margin:0 0 12px}
+.aviso{text-align:center;font:400 2rem "Pirata One",serif;margin:0 16px 20px}
+.desliza{text-align:center;font-style:italic;border-top:2px dashed var(--tinta);padding-top:12px}
+.gracias{position:relative;margin:40px 16px 24px;text-align:center;font:400 clamp(2.8rem,11vw,6rem)/1.15 "Pirata One",serif;color:#ffd97a;text-shadow:0 0 24px #e8b33f,0 5px 0 #0007}
+.gracias::before,.gracias::after{content:"\2726  \2665\FE0E  \2726";display:block;font-size:2rem;color:#ff8d85}
+.fuego{position:fixed;width:6px;height:6px;border-radius:50%;pointer-events:none;opacity:0;color:#ffd97a;box-shadow:0 -60px,42px -42px,60px 0,42px 42px,0 60px,-42px 42px,-60px 0,-42px -42px}
+@media(prefers-reduced-motion:no-preference){
+.fuego{animation:estalla 3.5s ease-out infinite}
+.aviso{animation:brillo 2s ease-in-out infinite}
+.gracias{animation:latido 2s ease-in-out infinite}
+}
+@keyframes estalla{0%{opacity:0;transform:scale(.1)}20%{opacity:.9}70%,100%{opacity:0;transform:scale(1.4)}}
+@keyframes latido{50%{scale:1.08;text-shadow:0 0 45px #ff8d85,0 5px 0 #0007}}
+html,body{overflow-x:hidden;overflow-x:clip;max-width:100%}
+#son{bottom:calc(12px + env(safe-area-inset-bottom,0px))!important;transform:translateZ(0);animation:none;translate:none}
+</style>
+</head>
+<body>
+<div class="banderines" aria-hidden="true"></div>
+<header>
+<p class="firma">con amor, de parte de Joyboy</p>
+<div class="adorno" aria-hidden="true">★⚓&#xFE0E;★</div>
+<h1>Beautiful Pirates</h1>
+<p>Toca tu cartel para abrir tu carta.</p>
+</header>
+<p class="aviso">♫ Antes de empezar a leer, toquen el botón de música (abajo a la derecha)</p>
+<p class="aviso">Primero lean la carta grande ↓</p>
+<button class="general">Carta para toda la tripulación</button>
+<main></main>
+<p class="gracias">Gracias, por quererme</p>
+<div class="barco" aria-hidden="true">⛵&#xFE0E;</div>
+<div class="olas" aria-hidden="true"></div>
+<i class="fuego" aria-hidden="true" style="left:8%;top:18%;color:#ffd97a;animation-delay:0s"></i><i class="fuego" aria-hidden="true" style="left:90%;top:12%;color:#ff8d85;animation-delay:1.2s"></i><i class="fuego" aria-hidden="true" style="left:15%;top:70%;color:#8ee6ff;animation-delay:2.1s"></i><i class="fuego" aria-hidden="true" style="left:85%;top:62%;color:#b8ff9a;animation-delay:0.6s"></i>
+<dialog aria-labelledby="para"><h2 id="para"></h2><p id="texto"></p><p class="desliza">desliza hasta el final de la página</p><form method="dialog"><button>Cerrar carta</button></form></dialog>
+<script>
+// Cambia cada carta aquí. En "foto" va la imagen de cada uno.
+const tripulacion=[
+{nombre:"Cavendish",foto:"img/cavendish.jpg",carta:"Querido Cavendish, sin duda alguien con el que se puede ser uno mismo sin miedo a que te critiquen o juzguen, alguien como tu es amigo de verdad, amo tu humor, tu manera de ser sin filtro, y el amor que le tienes al team esforzándote cada día sin importar que, tratando de hacer videos estar pendiente de los demás y siempre sacarnos una risa con tus chistes, eres alguien a quien aprecio mucho caven, ojala sanji t de bien riko en la noche, y no me cansare de decirte q me perdones por haberte abandonado amor mio, tu tienes un espacio en mi corazón créelo chiquito mua."},
+{nombre:"Sanji",foto:"img/sanji.jpg",carta:"Sanjicito lindo, sin duda al que conozco de mas tiempo, al que conocí en otro team, en el que pues, las cosas no terminaron bien, pero acá estas tu aun, alguien q no pensé con el que me llevaría tan bien, creeme que hablar contigo aunq sea rara vez es algo lindo, eres alguien que esconde mucho para proteger a los demás, callas para ayudar a los demás, y tal vez no solo lo hagas conmigo pero cuando me cuentas tus problemas, me demuestras esa confianza, siento que eres alguien con quien veo una amistad q no solo será algo momentaneo de internet, eres alguien de admirar, a pesar de todo lo que te ha pasado sigues aquí, vivo, sigues adelante y eso es algo de admirar sanjicito lindo, no cambies jamás de los jamases jsjsjsjs"},
+{nombre:"Sabo",foto:"img/sabo.jpg",carta:"Sin dudad, el staff q mas trabaja (cada mil años pero lo haces amiko), fuera de broma tu eres buen staff al final siempre haces lo posible para mantener vivo el team, lugar el cual amo, no hablamos mucho pero eres buena onda, con lo pco que hablamos me caes bien y se que eres alguien de confianza, por favor nunca abandnes tu puesto de staff sabito, vales un millón, tanto como amigo y como personaaaaa, te quieroooo"},
+{nombre:"Ace",foto:"img/ace.jpg",carta:"Ace, eres un buen amigo, alguien con el que uno hablaría y perdería la noción del tiempo, en buen sentido, igual q los demás, eres alguien especial, de buen corazón, bueno humor y con un gran corazón, nunca desprecias a alguien por como es o como luce, eres una gran persona, eres muy habladora, siempre encuentras una manera de integrar a los demás en una conversación y esa habilidad de adaptarse a cualquier persona es algo increíble, eres fabuloso Ace"},
+{nombre:"Baby Five",foto:"img/baby-five.jpg",carta:"Mi amada baby, la única q tiene mi ig y eso jsjsj a la que posiblemente tengo arto con todos mis pesares y migajeadas, no te cansa escucharme la misma historia?? JAJAJAJAJ no pues primero, gracias, por escucharme, porque eres alguien q a pesar de sus problemas sigue apoyando a sus amigos, te quiero mucho mi querida baby five, no pensé tener una confiasa así de rápido contigo, pensé q solo terminarias siendo otro amor de rol, pero terminaste convirtiéndote una gran amiga baby, eres increíble, porfavor nunca cambies bebecita bebelin, eres divertida, amo tus maquillajes y así, bien creativa, amo ver tus historias, y tu humor, sin duda tu mayor fuerte baby, t amo"},
+{nombre:"Izo",foto:"img/izo.jpg",carta:"Mi travesti favorito, y al único que conozco, que puedo decir de ti, eres agradable, alguien con una manera de pensar interesante, siempre llegas con un tema de conversación al grupo, dando tu opinión si algo te gusta o te desagrada sin importar que, siempre tan profundizador con cualquier tema, eres alguien a quien pdria escuchar a pesar de tener opiniones y realidades distintas, porque tu respetas opinines de lo demás y es algo de admirar porque poca gente lo hace y tu eres de ese pequeño grupo q merece respeto"},
+{nombre:"Kalifa",foto:"img/kalifa.jpg",carta:"hola kalifaaaa, se que no hablamos mucho, creo q eres con la persona q menos hablo de esta lista de mis amikos del tim, pero siempre estas ahí, pensando que decirte, sere sincero, no tengo mucho q decir, pero, se que si hay algo q puedo decirte es que espero poder hablar mas contigo, y poder jugar algo o entablar una conversación mas allá de los casual del hola como estas, porque algo dentro de mi dice que eres alguien increíble y serias una buena amiga y no quisiera perder la oportunidad de conocerte mejor, mi instinto nunca falla eh jsjsjs"},
+{nombre:"Loki",foto:"img/loki.jpg",carta:"hola vergon, solo te quiero decir que te quiero mucho, eres alguien bien gracioso, tu humor sin filtro es algo q me agrada de ti y tener esa voluntad para decir lo que sea sin importar la opinión ajena es algo increíble eh, fuiste de los primeros en hablarme en el team y por eso me pude integrar a uds, te quiero mucho lokicito, lokipro123. Alguien de los ogs que quiero mucho y así jsjsjsjs, nunca cambies loki, te quiero mucho y eso"}
+];
+const d=document.querySelector("dialog");
+// Carta para todos: escribe la tuya entre las comillas invertidas.
+const cartaGeneral="Aparte de ser un regalo de víspera de año nuevo, es tmb para agradecerles su amistad, no siempre tuve una buena experiencia con los teams de one piece, pero este es algo mas que un team, se volvió mi hogar, mi lugar seguro.\n\nCuando me Sali del team pensé que iba a ser como cualquier otro q pasaría al olvido pero sin dudas, habían noches en las que no dormía porque de a poco los extrañe, aunq al inicio sentía q no pertenecia ahí siempre desee ser parte, unirme a sus charlas y sentirme como familia y poder reír y disfrutas. Ahora siento q lo cumpli, gracias a uds, y quiero hacerle esta pagina web a uds como muestra de mi agradecimiento por hacerme sentir parte de una familia, enserio";
+document.querySelector(".general").onclick=()=>{para.textContent="Para toda la tripulación";texto.textContent=cartaGeneral;d.showModal();d.scrollTop=0};
+document.querySelector(".banderines").innerHTML="<i></i>".repeat(40);
+tripulacion.forEach(p=>{
+const b=document.createElement("button");
+b.className="cartel";
+b.innerHTML=`<b>Se busca</b><span class="foto">${p.foto?`<img src="${p.foto}" alt="">`:p.nombre[0]}</span><b>${p.nombre}</b>`;
+b.onclick=()=>{para.textContent="Para "+p.nombre;texto.textContent=p.carta;d.showModal();d.scrollTop=0};
+document.querySelector("main").append(b);
+});
+</script>
+<audio id="musica" loop autoplay src="musica.mp3"></audio><button id="son" style="position:fixed;right:12px;bottom:12px;z-index:20;font:700 1rem Alegreya,serif;padding:10px 16px;border:0;border-radius:24px;background:#f1dcac;color:#3a2414">♫ Música</button><script>const au=document.getElementById("musica"),so=document.getElementById("son");const toca=()=>au.play().catch(()=>{});toca();so.onclick=()=>au.paused?toca():au.pause();</script>
+</body>
+</html>
